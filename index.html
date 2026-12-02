@@ -8,28 +8,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
+
+  @font-face{
+  font-family:'data-latin';
+  src:url('data-latin.ttf') format('truetype');
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body,button{font-family:'Raleway',sans-serif}
 body{color:#1b1b1b;background: url('images/home.png') center/cover no-repeat fixed #fff;}
 .page{display:none;min-height:100vh}
 .page.active{display:block}
-.back{position:fixed;top:14px;left:16px;z-index:5;font-weight:600;color:inherit;text-decoration:none;background:rgba(255,255,255,.75);padding:6px 12px;border-radius:20px}
-
-/* HOME */
-#home{position:relative;color:#000000;text-align:center;
-  background:linear-gradient(rgba(0, 0, 0, 0),rgba(0, 0, 0, 0)),url('images/home.png') center/cover #234;}
-#home.active{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4vh 6vw}
+.back{position:fixed;top:20px;left:16px;z-index:5;display:block;line-height:0}
+.back img{display:block;width:80px;height:auto}
+/* HOME: collage */
+#home{position:relative;overflow:hidden;color:#000;background:url('images/home.png') center/cover #4da898}
+#home.active{display:block;padding:0}
+#collage{position:absolute;inset:0;z-index:0;overflow:hidden}
+.pc{position:absolute;background-repeat:no-repeat;will-change:transform;opacity:0;transition:opacity 1.2s}
+.pc.in{opacity:.6}
+#home .top{position:relative;z-index:2;padding:clamp(18px,5vh,56px) clamp(14px,3vw,40px);max-width:1200px}
 .fade{opacity:0;transition:opacity 1.5s}
 .fade.show{opacity:1}
-#home h1{font-size:clamp(2rem,5.5vw,5.5rem);font-weight:600;line-height:1.1;margin:0 0 2vh}
-#home h1 span{display:block}
-#home .names{font-size:clamp(1rem,2vw,1.6rem);font-weight:300;margin:0 0 5vh}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(500px,100%)}
-.grid a{display:flex;align-items:center;justify-content:center;min-height:70px;padding:12px;color:#5b5aff;text-decoration:none;font-weight:600;
-  border:2px solid #7c0000;border-radius:10px;background:rgba(255,255,255,.1);backdrop-filter:blur(4px);transition:.2s}
-.grid a:hover{background:#fff;color:#111}
-@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+.strip{background:#ffffff7b;color:#000; padding:.04em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#home h1{font-family:'data-latin',sans-serif;font-weight:400;color:#29d2eb;-webkit-text-stroke:.16em #000000dc;paint-order:stroke fill;text-shadow:0 .04em .12em rgba(0,0,0,.55);font-size:clamp(4rem,6vw,7rem);line-height:1.3;margin:0 0 .5em;text-align:left}
+#home h1 .ln{display:block}
+#home h1 .ln + .ln{font-size:.6em}
+#home .names{font-family:'data-latin'; font-size:clamp(1rem,1.7vw,1.35rem);font-weight:50;color:#65290e;-webkit-text-stroke:.2em #00000000;paint-order:stroke fill;text-shadow:0 .01em .02em rgba(0,0,0,.55);line-height:1.6;margin:0 0 1.6em;text-align:left}
+.menu{display:flex;flex-wrap:wrap;gap:8px;max-width:760px}
+.menu a{text-decoration:none;font-weight:600;font-size:clamp(1rem,1.7vw,1.3rem);transition:background .15s,color .15s}
+.menu a:hover,.menu a:focus-visible{background:#49c236;color:#fff;outline:none}
 
 /* EXERCISE */
 #exercise{position:fixed;inset:0;z-index:10;overflow:hidden;touch-action:pan-y}
@@ -44,14 +56,16 @@ body{color:#1b1b1b;background: url('images/home.png') center/cover no-repeat fix
 .next.show{opacity:1;pointer-events:auto}
 
 /* INTERVIEWS */
-#interviews{background:#f3ece4;padding:90px 6vw 60px}
-.wrap{max-width:820px;margin:0 auto}
-.intro{text-align:center;margin-bottom:60px}
+#interviews{background:#6ccc8b;padding:60px 6vw 60px}
+.intro h2{font-family:'data-latin',sans-serif;font-weight:400}
+.wrap{max-width:none;margin:0 auto}
+.intro{text-align:left;margin-bottom:40px}
 .intro h2,.center h2{font-size:2.4rem;font-weight:800;margin:0 0 16px}
-.track{display:flex;align-items:center;gap:18px;justify-content:space-between;background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.track{display:flex;align-items:center;gap:18px;justify-content:space-between;background:#4ca6ed;border-radius:12px;padding:18px 22px;margin-bottom:16px;box-shadow:0 2px 8px #a68983}
 .track .tt{flex:1;min-width:0}.track h3{margin:0 0 8px;font-size:1.05rem}.track audio{width:100%}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#1b1b1b;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#a68983;color:#9a3838;text-decoration:none;font-weight:600;white-space:nowrap}
 @media(max-width:640px){.track{flex-direction:column;align-items:stretch}}
+.track audio{filter:sepia(1) saturate(8) hue-rotate(120deg) opacity(.8)}
 
 /* ZINE */
 #zine{background:#e8b4a0;text-align:center;padding:90px 6vw 60px}
@@ -59,16 +73,20 @@ body{color:#1b1b1b;background: url('images/home.png') center/cover no-repeat fix
 #zine img{max-width:min(420px,85vw);max-height:65vh;box-shadow:0 10px 30px rgba(0,0,0,.3);margin-bottom:30px;background:#fff}
 
 /* RESEARCH */
-#research .s1{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 8vw;background:#6999d1}
-.center{max-width:2000;line-height:1.7;font-size:1.13rem}
-#research .s2{padding:60px 6vw;background:#6999d1}
-#research .s2 h2{text-align:center;font-size:2.4rem;font-weight:400;margin:0 0 50px}
-.person{display:grid;grid-template-columns:1fr 2fr;gap:36px;align-items:center;max-width:960px;margin:0 auto 50px}
+#research .s1{display:flex;align-items:left;justify-content:left;text-align:left;padding:40px 4vw;background:#4ba8ed}
+#research .s1 h2{font-family:'data-latin',sans-serif;font-weight:400}
+.center ol,.center ul{margin:0 0 .8em;padding-left:1.4em}.center li{margin-bottom:0em;font-size:.8em}.center p{margin:0 0 .8em}
+.center{max-width:none;width:100%;text-align:left;line-height:1.7;font-size:1.13rem}.photo{float:right;width:40%;height:auto;margin:0 0 24px 20px;border-radius:12px}
+@media(max-width:800px){.photo{float:none;width:100%;margin:0 0 24px}}
+#research .s2{padding:40px 4vw;background:#2ed1ed}
+#research .s2 h2{font-family:'data-latin', sans-serif; text-align:left;font-size:2.4rem;font-weight:400;margin:0 0 40px}
+.person{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:left;max-width:none;margin:0 0 40px}
 .person img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#ccc}
 @media(max-width:640px){.person{grid-template-columns:1fr}}
 
 /* COMMENTS */
-#comments{background:#f4f4ef;padding:90px 6vw 60px}
+#comments{background:#4ca998;padding:50px 6vw 60px}
+#comments h2{font-family:'data-latin',sans-serif;font-weight:400}
 .update{border-left:4px solid #1b1b1b;padding:4px 18px;margin-bottom:24px}
 .update small{color:#666}
 
@@ -78,87 +96,50 @@ body{color:#1b1b1b;background: url('images/home.png') center/cover no-repeat fix
 .slide .txt img{height:100% !important;width:auto !important;max-width:100% !important;object-fit:contain !important}
 
 /* Arrow: far right, clickable image */
-.next{left:auto !important;right:3vw !important;transform:none !important;width:auto !important;height:auto !important;border:none !important;border-radius:0 !important;background:none !important;padding:0}
-.next img{display:block;width:70px;height:auto}
+.next{left:auto !important;right:3vw !important;top:50% !important;bottom:auto !important;transform:translateY(-50%) !important;width:auto !important;height:auto !important;border:none !important;border-radius:0 !important;background:none !important;padding:0}
+.next img{display:block;width:150px;height:auto}
 
-.corner{position:absolute;width:clamp(100px,18vw,260px);height:auto;pointer-events:none}
-.bl{bottom:3vh;left:3vw;transform:rotate(-46deg)}
-.tr{top:3vh;right:3vw;transform:rotate(136deg)}
-
-	.intro ul{text-align:left;max-width:640px;margin:0 auto 1.5em;padding-left:1.2em}
-	
-/* Home corner images */
-.corner{position:absolute;width:clamp(100px,18vw,260px);height:auto;pointer-events:none;z-index:1}
-.bl{bottom:0vh;left:0vw;transform:rotate(-46deg)}
-.tr{top:0vh;right:0vw;transform:rotate(140deg)}
-
-/* Moving dotted lines (one each way) */
-.trail{position:absolute;inset:4;width:100%;height:100%;pointer-events:none;z-index:0}
-.trail path{fill:none;stroke:#5b5aff;stroke-width:2;stroke-linecap:butt;stroke-dasharray:4 14;vector-effect:non-scaling-stroke;animation:flow .8s linear infinite}
-.trail .p2{animation-direction:reverse}
-@keyframes flow{to{stroke-dashoffset:-14}}
-
-/* keep the title, names and buttons above the lines */
-#home h1,#home .names,#home .grid{position:relative;z-index:1}
-
-/* smaller corner images on phones */
-@media(max-width:640px){.corner{width:80px}}
-
-/* Button layout: 2 on top row, 3 on bottom row */
-.grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-.grid a{grid-column:span 2}
-.grid a:nth-child(-n+2){grid-column:span 3}
-@media(max-width:640px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .grid a,.grid a:nth-child(-n+2){grid-column:span 1}
-}
 </style>
 </head>
 <body>
 
 <!-- 1. HOME -->
 <section class="page" id="home">
-
-  <img class="corner bl" src="images/corner-left.png" alt="">
-<img class="corner tr" src="images/corner-right.png" alt="">
-<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-  <path class="p1" d="M10,80 C30,30 70,70 88,12"/>
-  <path class="p2" d="M12,80 C40,85 60,15 88,12"/>
-</svg>
-
-  <h1 class="fade" id="t1"><span>Frictional Technologies:</span><span>Speculative Re-Design Through Critique and Desire</span></h1>
-  <p class="names fade" id="t2">brought to you by Micah Lockman-Fine and Tim Gorichanaz</p>
- <nav class="grid fade" id="t3">
-  <a href="#/exercise">Online Exercise</a>
-  <a href="files/FrictionalTechnologies_Zine_MicahLockmane-Fine_TimGorichanaz.pdf" download>Download Zine</a>
-  <a href="#/interviews">Listen to Interviews</a>
-  <a href="#/research">Learn About the Research</a>
-  <a href="#/comments">Leave Comments and Updates</a>
-</nav>
+  <div id="collage" aria-hidden="true"></div>
+  <div class="top">
+    <h1 class="fade" id="t1"><span class="ln">Frictional Technologies:</span> <span class="ln">Speculative Design for Critique and Collaboration</span></h1>
+    <p class="names fade" id="t2">brought to you by Micah Lockman-Fine and Tim Gorichanaz</p>
+    <nav class="menu fade" id="t3">
+      <a class="strip" href="#/exercise">Online Exercise</a>
+      <a class="strip" href="files/FrictionalTechnologies_Zine_MicahLockmane-Fine_TimGorichanaz.pdf" download>Download Zine</a>
+      <a class="strip" href="#/interviews">Listen to Interviews</a>
+      <a class="strip" href="#/research">Learn About the Research</a>
+      <a class="strip" href="#/comments">Updates and Contacts</a>
+    </nav>
+  </div>
 </section>
 
 <!-- 2. EXERCISE (30 slides, built by script from SLIDES below) -->
 <section class="page" id="exercise"></section>
 
 <!-- 3. INTERVIEWS -->
-<section class="page" id="interviews">
-  <a class="back" href="#/home">&larr; Home</a>
-  <div class="wrap">
+ <section class="page" id="interviews">
+<a class="back" href="#/home" aria-label="Back to home"><img src="images/back-arrow.png" alt="Back"></a>  <div class="wrap">
     <div class="intro"><h2>Audio Archive</h2>
-      <p>Welcome to our audio archive.
+      <p>Welcome! These are interviews conducted at 4S 2026, when we asked guests questions that let them fill out the first pages of “Frictional Technologies.” <br><br>
 
-At the 4S 2026 conference, we adapted the first part of our “Frictional Technologies” workbook into interviews. We asked conference attendees to describe their work; to tell us about a technology they use often, but struggle with; to describe a memory of using that technology; and to dig deeper, naming why and how the friction occurs. Then, we asked them to identify a new and exciting piece of information they learned at the conference. Finally, we asked them to distill that information into a value.<br><br>
+They described their work; recounted memories of frustration, struggle or anxiety when using an everyday technology; and dug deeper, naming why and how a friction occurs. Then, they told us what they learned at 4S 2026; together, we adapted this lesson into a value. <br><br>
 
 In the next stages of the workbook, that value becomes a guide to help people write critiques of everyday technologies, research further, and find collaborators. Together, we hope people will be better equipped to imagine — and pursue — more desirable, useful, and aligned technological interactions.<br><br>
 
-Below, have a listen to our set of interviews. Here’s how they might be useful:</p>
+Here’s how the interviews might be useful to you:</p>
 		  <ul>
-	<li>To hear how people in your field (or beyond it) are thinking about their everyday experiences with technology</li>
-	<li>To learn from recurring frictions, getting a better sense of why you’re hitting roadblocks</li>
+	<li>To learn what technologies people in or beyond your field are struggling with</li>
+	<li>Through another person’s processing, to understand more clearly  why you’re hitting roadblocks</li>
 	<li>To begin your own “Frictional Technologies” exercise, using someone else’s friction and chosen value as a jumping-off point</li>
 			  </ul>
 		
-<p>We also plan to build out this section, making more opportunities for online collaborative work. If you have strong feelings or ideas, we’d love to hear them!</p></div>
+<p>We also plan to build out this section, making more opportunities for online collaborative work. Stay tuned! </p></div>
     <div class="track"><div class="tt"><h3>Accessibility on Campus (Spatial Design), GIS Interfaces, Validation</h3><audio controls preload="none" src="audio/interview1.mp3"></audio></div></div>
     <div class="track"><div class="tt"><h3>FinTech Addiction, Over-answering (GenAI), Reflectivity</h3><audio controls preload="none" src="audio/interview2.mp3"></audio></div></div>
     <div class="track"><div class="tt"><h3>Glitching Smart Nations (Communications), Variable Interfaces (Mac<->Windows), Connection</h3><audio controls preload="none" src="audio/interview3.mp3"></audio></div></div>
@@ -167,39 +148,45 @@ Below, have a listen to our set of interviews. Here’s how they might be useful
   </div>
 </section>
 
-<!-- 4. ZINE -->
-<section class="page" id="zine">
-  <a class="back" href="#/home">&larr; Home</a>
-  <img src="images/zine-cover.jpg" alt="Zine first page">
-  <a class="btn" href="files/zine.pdf" download>Download the zine (PDF)</a>
-</section>
-
 <!-- 5. RESEARCH -->
 <section class="page" id="research">
-  <a class="back" href="#/home">&larr; Home</a>
-  <div class="s1"><div class="center"><h2>About the Research</h2><p>“Frictional Technologies” is a workbook and live archive project created for the 2026 4S Conference, “Technopower/Technoscientific Futures.” It builds on past speculative futuring work by Lockman-Fine and Gorichanaz, including “What Can We Build? A Futuring Exercise.” Both are efforts to stimulate speculative thinking during everyday interactions.<br><br>
+<a class="back" href="#/home" aria-label="Back to home"><img src="images/back-arrow.png" alt="Back"></a>
+  <div class="s1"><div class="center"><h2>About the Research</h2>
+    <img class="photo" src="research.png" >
 
-We have two primary goals with both workbooks. The first is to extend speculation from classroom, museum, or even formal workshop settings into everyday life. This relies on a person’s ability to reflect on their own personal and political experiences, “futuring” by creating individual diagrams of self and system that lead towards collective action.<br><br>
+    <p>“Frictional Technologies” is a workbook and live archive project created for 4S 2026. It follows our 2025 workbook, “What Can We Build? A Futuring Exercise.” <strong>We welcome requests for future workshops to share our methods. </strong></p>
+    <p>Aims of this work:</p>
+    <ol>
+      <li>To make systems of power embedded in everyday digital technologies visible, then imagine small-scale alternatives that support autonomy, sociality, and healthy futures.</li>
+      <li>To bend speculation towards critical thinking, self-reflection, everyday experience, and local action.</li>
+      <li>To improve digital literacy by showing where design decisions align or misalign with our values and desires.</li>
+      <li>To offer methodological inspiration for design educators, creative technologists, students, and interaction designers searching for practical speculative methods for critiquing and visioning beyond technopower.</li>
+    </ol>
+    <p>For the future:</p>
+    <ul>
+      <li>We plan to host more workshops based on our speculative method.</li>
+      <li>We invite emailed, filled-out zines, as well as comments or critiques that help us improve these resources.</li>
+      <li>We plan to build asynchronous engagement into our interviews page, to link people thinking similarly and encourage multimodal conversations around sociotechnical artifacts and their possible futures.</li>
+    </ul>
+    <p>Our work invites us toward a future that is not singular, distant, nor techno-utopian, but that takes shape through the work of countless hands. </p>
+  </div></div>
 
-The second is to help people engage more critically with technology. Grounding in personal experience, memory, frustration and desire, we hope to help people see what is working for them and what is not during digital interactions. Then, we hope to guide people not towards immediate re-design, but instead towards research and collaboration.<br><br> 
-
-“Frictional Technologies” is also a live archive project. At 4S, we will install a station for attendees to engage in multimodal, asynchronous, guided conversations about sociotechnical artifacts and their possible futures. On this website, we will store audio and submitted workbooks as they are received, so that visitors can share images and outcomes of these exercises and connect with others. As this archive grows, we’ll review it regularly to gain insights into how people identify, expand and communicate their desires regarding the future, and what methods work best for helping them do so.<br><br> 
-
-Through our work, we help make systems of power embedded in everyday digital technologies visible, then support people in imagining small-scale alternatives that support autonomy, sociality, and healthy futures. Our work invites us toward a future that is not singular, distant or techno-utopian, but rather one that takes shape through the work of countless hands. In addition to its inherent value, we offer methodological inspiration for design educators, creative technologists, students, and interaction designers searching for practical speculative methods for critiquing and visioning beyond technopower.<br><br> </p></div></div>
   <div class="s2">
     <h2>About the researchers</h2>
     <div class="person"><img src="images/micah.png" alt="Micah Lockman-Fine"><div><h3>Micah Lockman-Fine</h3><p>Micah is a design researcher exploring future imaginaries through speculative design and human-computer interaction. He creates workshops, exhibitions, performances, and academic research. He focuses on building critical capacity in users-visitors-audiences. He draws from experiential futuring, cyberfeminism, postcolonial and frictional computing, pluriversal design, and complexity theories. 
-</p><a href="https://micahlockmanfine.com" target="_blank" rel="noopener">micahlockmanfine.com</a></div></div>
-    <div class="person"><img src="images/tim.png" alt="Tim Gorichanaz"><div><h3>Tim Gorichanaz</h3><p>Dr. Gorichanaz teaches primarily in the areas of design and human-centered computing. In his teaching and research, he is interested in working toward a future where people can be more attentive, present and wise with digital technology. His work sits at the intersection of sociotechnical design and moral philosophy.</p></div></div>
+</p><a href="micahlockmanfine.com" target="_blank" rel="noopener">micahlockmanfine.com</a></div></div>
+    <div class="person"><img src="images/tim.png" alt="Tim Gorichanaz"><div><h3>Tim Gorichanaz</h3><p>Dr. Gorichanaz teaches primarily in the areas of design and human-centered computing. In his teaching and research, he is interested in working toward a future where people can be more attentive, present and wise with digital technology. His work sits at the intersection of sociotechnical design and moral philosophy.
+  </p><a href="https://timgorichanaz.com/" target="_blank" rel="noopener">timgorichanaz.com</a></div></div>
+
   </div>
 </section>
 
 <!-- 6. COMMENTS -->
 <section class="page" id="comments">
-  <a class="back" href="#/home">&larr; Home</a>
+<a class="back" href="#/home" aria-label="Back to home"><img src="images/back-arrow.png" alt="Back"></a>
   <div class="wrap">
     <h2 style="font-size:2.4rem;font-weight:800">Updates</h2>
-    <div class="update"><small>Oct. 2026</small><h3>Welcome!</h3><p>Welcome to our Frictional Technologies exercise! This is version 1.0 of this work. We would love to hear from you about what works, what doesn't, and what you want to see more of. Please leave any comments or submit completed zines by emailing micahlockmanfine@proton.me.</p></div>
+    <div class="update"><small>Oct. 2026</small><h3>Welcome!</h3><p>Welcome to our Frictional Technologies exercise! This is version 1.0 of this work. We would love to hear from you about what works, what doesn't, and what you want to see more of. Please leave any comments or submit completed zines by emailing <strong>micahlockmanfine@proton.me.</strong></p></div>
   </div>
 </section>
 
@@ -290,14 +277,87 @@ function loadGiscus(){
   document.getElementById('giscus-box').appendChild(s);
 }
 
+/* ===== Collage: chopped-up pieces of the cones and arrow, reacting to the mouse ===== */
+const box=document.getElementById('collage');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AMP=48, RADIUS=170, PUSH=70;          /* parallax strength, cursor reach, cursor push (px). edit freely */
+/* grids: 8x8 map of how much of each cell is solid (0-9). only cells >= thr are cropped, so pieces are never empty */
+const SOURCES=[
+ {url:'images/corner-left.png', w:454,h:482,thr:6,wt:3,grid:['00000030','00004990','00289992','06999993','17999992','00499992','00017990','00000340']},
+ {url:'images/corner-right.png',w:576,h:586,thr:6,wt:3,grid:['00000000','00005700','00399900','17999900','05999900','00289800','00005500','00000000']},
+ {url:'images/cones-trio.png',  w:974,h:568,thr:6,wt:3,grid:['00005033','00105152','49745650','29996962','08796974','04075054','00012043','00005043']},
+ {url:'images/arrow-collage.png',w:1161,h:283,wt:2,regions:[[0,0,1,1],[0,.35,.7,.28],[.68,0,.32,1],[.05,.42,.6,.1]]}
+];
+function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function cropOf(S,rnd,thin){                 /* returns a random rectangle (in source pixels) that is solid */
+  if(S.regions){const r=S.regions[thin?3:Math.floor(rnd()*3)];
+    return {x:r[0]*S.w,y:r[1]*S.h+(thin?rnd()*r[3]*S.h*.8:0),w:r[2]*S.w,h:thin?2:r[3]*S.h};}
+  const cw=S.w/8,ch=S.h/8,good=(r,c)=>r>=0&&r<8&&c>=0&&c<8&&+S.grid[r][c]>=S.thr,cells=[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(good(r,c))cells.push([r,c]);
+  const [r,c]=cells[Math.floor(rnd()*cells.length)];
+  if(thin){let n=1;while(good(r,c+n))n++;return {x:c*cw,y:r*ch+rnd()*ch*.9,w:n*cw,h:2};}
+  let nw=1+Math.floor(rnd()*4),nh=1+Math.floor(rnd()*4);
+  const ok=()=>{for(let i=0;i<nh;i++)for(let j=0;j<nw;j++)if(!good(r+i,c+j))return false;return true;};
+  while(!ok()){if(nw>=nh&&nw>1)nw--;else if(nh>1)nh--;else break;}
+  return {x:c*cw,y:r*ch,w:nw*cw,h:nh*ch};
+}
+function pick(rnd){let t=SOURCES.reduce((a,s)=>a+s.wt,0)*rnd();for(const s of SOURCES){t-=s.wt;if(t<=0)return s;}return SOURCES[0];}
+
+let pieces=[],raf=null,built=false,tx=0,ty=0,cxs=0,cys=0,mx=-9999,my=-9999,rt=null;
+function addPiece(o){
+  const el=document.createElement('div');el.className='pc';
+  el.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;z-index:${o.z};
+    background-image:url(${o.url});background-size:${o.bw}px ${o.bh}px;background-position:${o.bx}px ${o.by}px;
+    transition-delay:${o.delay}s`;
+  box.appendChild(el);pieces.push({el,x:o.x,y:o.y,w:o.w,h:o.h,d:o.d,ox:0,oy:0});
+}
+function build(){
+  box.innerHTML='';pieces=[];
+  const W=box.clientWidth,H=box.clientHeight,rnd=mulberry32(14);    /* fixed seed: same layout every visit. change 11 for a new one */
+  const n=clamp(Math.round(W*H/6000),44,700);
+  for(let i=0;i<n;i++){
+    const S=pick(rnd),smear=rnd()<.1,crop=cropOf(S,rnd,smear);
+    const tw=Math.max(56,(.02+rnd()*rnd()*.11)*W);
+    let sc=clamp(tw/crop.w,.5,6),scx=sc,scy=sc;
+    if(smear){scx=clamp(tw*(1+rnd())/crop.w,.5,12);scy=sc*(14+rnd()*34);}
+    const w=crop.w*scx,h=crop.h*scy,d=.25+rnd()*1.25;
+    const x=Math.round((rnd()*W-w/2)/10)*10,y=Math.round((rnd()*H-h/2)/10)*10;
+    const base={url:S.url,bw:S.w*scx,bh:S.h*scy,bx:-crop.x*scx,by:-crop.y*scy,d,z:Math.round(d*10),delay:rnd()*1.4};
+    addPiece({...base,x,y,w,h});
+    if(!smear&&rnd()<.3){                       /* stepped echoes, like the cloud strips on the reference site */
+      const k=2+Math.floor(rnd()*3);
+      for(let j=1;j<=k;j++)addPiece({...base,x:x+Math.round(w*.14*j),y:y-Math.round(h*.07*j),w:w*(1-.14*j),h,z:base.z-1,delay:base.delay+j*.08});
+    }
+  }
+  built=true;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>pieces.forEach(p=>p.el.classList.add('in'))));
+}
+function tick(){
+  raf=requestAnimationFrame(tick);
+  cxs+=(tx-cxs)*.08;cys+=(ty-cys)*.08;
+  for(const p of pieces){
+    const vx=p.x+p.w/2+cxs*AMP*p.d-mx,vy=p.y+p.h/2+cys*AMP*p.d-my,dist=Math.hypot(vx,vy)||1;
+    const f=dist<RADIUS?1-dist/RADIUS:0;
+    p.ox+=(vx/dist*f*PUSH*p.d-p.ox)*.12;p.oy+=(vy/dist*f*PUSH*p.d-p.oy)*.12;
+    p.el.style.transform=`translate3d(${(cxs*AMP*p.d+p.ox).toFixed(1)}px,${(cys*AMP*p.d+p.oy).toFixed(1)}px,0)`;
+  }
+}
+addEventListener('pointermove',e=>{
+  if(!raf)return;const b=box.getBoundingClientRect();
+  mx=e.clientX-b.left;my=e.clientY-b.top;tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;});
+addEventListener('resize',()=>{if(!built)return;clearTimeout(rt);rt=setTimeout(build,200);});
+function startCollage(){if(!built)build();if(raf||calm)return;raf=requestAnimationFrame(tick);}
+function stopCollage(){cancelAnimationFrame(raf);raf=null;}
+
 /* ===== Router ===== */
 function route(){
   const p=(location.hash.replace('#/','')||'home');
   const id=document.getElementById(p)?p:'home';
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===id));
   window.scrollTo(0,0);
-  if(id==='home')playHome();
-  else homeTimers.forEach(clearTimeout);
+  if(id==='home'){playHome();startCollage();}
+  else{homeTimers.forEach(clearTimeout);stopCollage();}
   if(id==='exercise'){idx=0;showSlide();}else exTimers.forEach(clearTimeout);
   if(id==='comments')loadGiscus();
 }
